@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    pom.xml = Maven proje dosyası.
+    Projenin hangi kütüphanelere (bağımlılık) ihtiyaç duyduğunu, hangi Java sürümüyle
+    derleneceğini ve testlerin nasıl çalıştırılacağını tanımlar.
+    IntelliJ IDEA bu dosyayı okuyarak kütüphaneleri otomatik indirir.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Projenin kimliği -->
+    <groupId>com.alihan</groupId>
+    <artifactId>rest-assured-regresyon-testleri</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+    <name>Rest Assured API Regresyon Testleri</name>
+    <description>
+        Yazilim Test Muhendisligi proje odevi - JSONPlaceholder servisi icin
+        Rest Assured + JUnit 5 ile yazilmis otomatik regresyon testleri.
+    </description>
+
+    <properties>
+        <!-- Kod Java 11 uyumlu derlenir; Java 11, 17, 21 ile çalışır -->
+        <maven.compiler.release>11</maven.compiler.release>
+        <!-- Türkçe karakterlerin bozulmaması için dosya kodlaması -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Kütüphane sürümleri tek yerde -->
+        <rest-assured.version>5.5.0</rest-assured.version>
+        <junit.version>5.11.3</junit.version>
+        <jackson.version>2.18.1</jackson.version>
+        <hamcrest.version>3.0</hamcrest.version>
+    </properties>
+
+    <dependencies>
+        <!-- REST ASSURED: HTTP istekleri gönderme ve cevabı doğrulama (given/when/then) -->
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>rest-assured</artifactId>
+            <version>${rest-assured.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Cevabın JSON şemasına (post-schema.json) uygunluğunu doğrulama -->
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>json-schema-validator</artifactId>
+            <version>${rest-assured.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- JUNIT 5: test çatısı (@Test, @ParameterizedTest, @BeforeAll ...) -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- HAMCREST: okunabilir kontroller (equalTo, everyItem, lessThan ...) -->
+        <dependency>
+            <groupId>org.hamcrest</groupId>
+            <artifactId>hamcrest</artifactId>
+            <version>${hamcrest.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- JACKSON: Java nesnesi <-> JSON dönüşümü (Post sınıfı) -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Java kodunu derleyen eklenti -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+            <!-- Testleri çalıştıran eklenti; raporlar target/surefire-reports klasörüne yazılır -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+                <configuration>
+                    <!-- Hata olursa yığın izinin (stack trace) tamamını göster -->
+                    <trimStackTrace>false</trimStackTrace>
+                    <!-- Türkçe dil ayarındaki "I/ı" sorununa karşı testler sabit dille çalışır -->
+                    <argLine>-Duser.language=en -Duser.country=US</argLine>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

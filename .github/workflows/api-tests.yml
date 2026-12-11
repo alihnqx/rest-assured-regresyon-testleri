@@ -1,0 +1,32 @@
+name: API Regresyon Testleri
+
+# Her push'ta, her pull request'te ve her gun 06:00 (UTC) otomatik calisir.
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Java 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Testleri calistir
+        run: mvn -B test
+
+      - name: Test raporlarini sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: target/surefire-reports
